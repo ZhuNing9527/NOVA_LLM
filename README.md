@@ -4,7 +4,7 @@ Code for the paper:
 
 **Processing versus nutrients: What drives the health risks of ultra-processed foods?**
 
-This repository contains the code to (i) generate an LLM-derived **Nutritional Integrity Index (NII)** from nutrient profiles and (ii) train an ML **proxy model** that predicts NII from nutrients, enabling large-scale scoring and mechanistic interpretability (e.g., SHAP).
+This repository contains the code to (i) generate the LLM-derived **Nutritional Integrity Index (NII)** from the food description, ingredient record and processing descriptor of each food (nutrient values are not given to the model); and (ii) train an ML **proxy model** that predicts the NII from nutrients, enabling large-scale scoring and mechanistic interpretability (e.g., SHAP).
 
 > ⚠️ Security note: do **NOT** commit any API keys. Use environment variables (see below).
 
@@ -14,7 +14,7 @@ This repository contains the code to (i) generate an LLM-derived **Nutritional I
 
 ### What this code does
 1. **LLM scoring (observed NII)**  
-   Uses a structured prompt (see `prompt.docx`) to let an LLM assign an NII score and rationale from nutrient inputs.
+   Uses a structured prompt (see `prompt.docx`) to let an LLM assign an NII score and rationale from three text fields per food: the food description, the ingredient record and the processing descriptor. No nutrient values are included in the prompt.
 
 2. **Proxy modeling (predicted NII)**  
    Trains multiple regression models (e.g., Gradient Boosting, LightGBM, XGBoost, Random Forest, SVR, Ridge, Lasso) to predict NII from nutrients.
