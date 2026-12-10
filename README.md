@@ -6,7 +6,6 @@ Code for the paper:
 
 This repository contains the code to (i) generate the LLM-derived **Nutritional Integrity Index (NII)** from the food description, ingredient record and processing descriptor of each food (nutrient values are not given to the model); and (ii) train an ML **proxy model** that predicts the NII from nutrients, enabling large-scale scoring and mechanistic interpretability (e.g., SHAP).
 
-> ⚠️ Security note: do **NOT** commit any API keys. Use environment variables (see below).
 
 ---
 
